@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Laravel Code Analyzer Pro",
+  "version": "3.0.0",
+  "description": "Advanced Laravel PHP code analysis tool for Bitbucket repositories. Analyze code quality, security, and best practices with elegant insights.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://bitbucket.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Laravel Code Analyzer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content.js", "analyzers/analyzers.worker.js"],
+      "matches": ["https://bitbucket.org/*"]
+    }
+  ]
+}
+  

@@ -1,0 +1,69 @@
+{
+  "name": "laravel-code-analyzer-pro",
+  "version": "3.0.0",
+  "description": "A modern, elegant browser extension for analyzing Laravel PHP code on Bitbucket repositories",
+  "main": "content.js",
+  "scripts": {
+    "build": "echo 'No build process required for this extension'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linter configured'",
+    "package": "zip -r laravel-code-analyzer-pro.zip . -x '*.git*' 'node_modules/*' '*.DS_Store'",
+    "dev": "echo 'Load extension in Chrome with developer mode enabled'"
+  },
+  "keywords": [
+    "laravel",
+    "php",
+    "code-analysis",
+    "bitbucket",
+    "browser-extension",
+    "chrome-extension",
+    "security",
+    "code-quality",
+    "development-tools"
+  ],
+  "author": {
+    "name": "Laravel Code Analyzer Team",
+    "email": "support@laravel-analyzer.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/laravel-code-analyzer-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/laravel-code-analyzer-pro/issues"
+  },
+  "homepage": "https://github.com/your-username/laravel-code-analyzer-pro#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 88",
+    "Edge >= 88"
+  ],
+  "devDependencies": {},
+  "dependencies": {},
+  "manifest": {
+    "version": 3,
+    "permissions": [
+      "storage",
+      "notifications",
+      "activeTab",
+      "scripting"
+    ],
+    "host_permissions": [
+      "https://bitbucket.org/*"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "popup.html",
+    "popup.js",
+    "content.js",
+    "background.js",
+    "styles.css",
+    "analyzers/",
+    "icons/",
+    "README.md"
+  ]
+}

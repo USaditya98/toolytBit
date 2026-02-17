@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laravel Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1 class="app-title">Laravel Analyzer</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <div class="action-card">
+        <p class="card-description">Analyze your current Laravel file for code quality and security.</p>
+        <div class="button-group">
+          <button id="analyzeBtn" class="btn btn-primary">
+            <span>Analyze Code</span>
+          </button>
+          <button id="settingsBtn" class="btn btn-ghost" title="Settings">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="status" class="status-indicator hidden">
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <p>Analyzing...</p>
+      </div>
+
+      <div id="results" class="results-container hidden">
+        <div class="results-header">
+          <h3>Results</h3>
+        </div>
+        <div id="resultsContent" class="results-body"></div>
+      </div>
+
+      <!-- Settings Modal -->
+      <div id="settingsModal" class="settings-modal hidden">
+        <div class="settings-card">
+          <div class="settings-header">
+            <h2>Analysis Settings</h2>
+            <button id="closeSettings" class="btn btn-ghost btn-smart btn-icon-only">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+          
+          <div class="settings-body">
+            <!-- Tabs -->
+            <div class="settings-tabs">
+              <button class="tab-btn active" data-tab="general">General</button>
+              <button class="tab-btn" data-tab="thresholds">Thresholds</button>
+              <button class="tab-btn" data-tab="display">Display</button>
+            </div>
+
+            <!-- General Tab -->
+            <div id="tab-general" class="tab-content active">
+              <div class="setting-group" style="margin-bottom: 20px;">
+                <label for="laravelVersion" class="setting-label" style="display: block; margin-bottom: 8px; font-weight: 500; font-size: 13px;">Laravel Version</label>
+                <select id="laravelVersion" class="setting-input" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; font-family: inherit;">
+                  <option value="11">Laravel 11.x</option>
+                  <option value="10">Laravel 10.x</option>
+                  <option value="9">Laravel 9.x</option>
+                  <option value="8">Laravel 8.x</option>
+                  <option value="7">Laravel 7.x</option>
+                </select>
+                <p class="setting-hint" style="font-size: 11px; color: #64748b; margin-top: 4px;">Target version for deprecation checks.</p>
+              </div>
+
+              <div class="setting-group">
+                <label class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-title">Security Checks</span>
+                    <span class="setting-desc">Detect vulnerabilities & security risks</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-security" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </label>
+
+                <label class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-title">Performance</span>
+                    <span class="setting-desc">Identify performance bottlenecks</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-performance" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </label>
+
+                <label class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-title">Best Practices</span>
+                    <span class="setting-desc">Laravel conventions & standards</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-practices" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </label>
+
+                <label class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-title">Code Style</span>
+                    <span class="setting-desc">General code quality & formatting</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="setting-style" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </label>
+              </div>
+            </div>
+
+            <!-- Thresholds Tab -->
+            <div id="tab-thresholds" class="tab-content">
+              <div class="setting-group">
+                <div class="input-item">
+                  <label for="setting-method-length">Max Method Length (lines)</label>
+                  <input type="number" id="setting-method-length" value="50" min="10" max="200">
+                </div>
+                <div class="input-item">
+                  <label for="setting-class-length">Max Class Length (lines)</label>
+                  <input type="number" id="setting-class-length" value="300" min="50" max="1000">
+                </div>
+                <div class="input-item">
+                  <label for="setting-comment-density">Min Comment Density (%)</label>
+                  <input type="number" id="setting-comment-density" value="5" min="0" max="50">
+                </div>
+              </div>
+            </div>
+
+            <!-- Display Tab -->
+            <div id="tab-display" class="tab-content">
+              <div class="setting-group">
+                <div class="input-item">
+                  <label for="setting-auto-hide">Auto-hide Results (seconds)</label>
+                  <input type="number" id="setting-auto-hide" value="60" min="0" max="300">
+                  <small style="color: var(--text-secondary); display: block; margin-top: 4px;">Set to 0 to disable auto-hide</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <button id="saveSettings" class="btn btn-primary btn-full">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p id="quote" class="quote">Crafting excellence.</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
